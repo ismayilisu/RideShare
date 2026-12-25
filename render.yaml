@@ -1,0 +1,24 @@
+﻿services:
+  - type: web
+    name: rideshare-nitc
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --prefix backend_app && npm ci --include=dev --prefix frontend_app && npm run build --prefix frontend_app
+    startCommand: npm run db:setup --prefix backend_app && npm start --prefix backend_app
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: FIREBASE_PROJECT_ID
+        value: oturans-af119
+      - key: FIREBASE_WEB_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: MAPS_API_KEY
+        sync: false
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false
+      - key: GOOGLE_DIRECTIONS_API_KEY
+        sync: false

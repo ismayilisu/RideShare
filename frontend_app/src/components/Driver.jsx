@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import arr from '../assets/Project_01.svg'
-import axios from "axios";
+import axios from '../legacyApi';
 import Loading from "./Loading";
 import home from './images/home.png'
 import compass from './images/compass.png'
@@ -40,7 +40,7 @@ useEffect(()=>{
 const [mul,setmul]=useState(false)
 
 const handleplace=async(id1,id2)=>{
-    await axios.get(`http://www.localhost:5000/getdir?fs=${id1.place_id}&fd=${id2.place_id}`).then(res=>{
+    await axios.get(`/getdir?fs=${id1.place_id}&fd=${id2.place_id}`).then(res=>{
         //  console.log(res.data)
         if(res.data.status==="success")
         {
@@ -68,7 +68,7 @@ const handleplace=async(id1,id2)=>{
     const fchange=async (event)=>{
         event.preventDefault()
         // document.getElementById('u1').style.display='block';
-        await axios.get(`http://www.localhost:5000/auto?place=${event.target.value}`).then((res)=>{
+        await axios.get(`/auto?place=${event.target.value}`).then((res)=>{
          
            console.log(res.data.predictions)
              setfrom(res.data.predictions)
@@ -82,7 +82,7 @@ const handleplace=async(id1,id2)=>{
     const dchange=async (event)=>{
         event.preventDefault()
 
-        await axios.get(`http://www.localhost:5000/auto?place=${event.target.value}`).then((res)=>{
+        await axios.get(`/auto?place=${event.target.value}`).then((res)=>{
          
            console.log(res.data.predictions)
              setto(res.data.predictions)
@@ -281,7 +281,7 @@ const navigate = useNavigate()
              
               console.log(cred)
              console.log("success")
-             axios.post(`http://www.localhost:5000/listride`,cred).then( (res)=>{
+             axios.post(`/listride`,cred).then( (res)=>{
               if (res.data.status==="success"){
                   setp(null);
 setd(null);

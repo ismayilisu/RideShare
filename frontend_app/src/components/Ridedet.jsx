@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios from '../legacyApi';
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import dayjs from 'dayjs'
@@ -33,7 +33,7 @@ const Ridedet=()=>{
             token:t//current user
         }
         
-        await axios.post('http://www.localhost:5000/bookride',cred).then((res)=>{
+        await axios.post('/bookride',cred).then((res)=>{
             console.log(res)
            if(res.data.status==="Success"){
 // Redirect after successful booking

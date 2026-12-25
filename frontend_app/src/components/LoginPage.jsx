@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react'
-import axios from 'axios'
+import axios from '../legacyApi'
 import { useNavigate } from 'react-router-dom'
 
 
@@ -22,7 +22,7 @@ const submit= async(event)=> {
   }
 
 
-await axios.post('http://www.localhost:5000/register',values).then(
+await axios.post('/register',values).then(
   res=>{
   localStorage.setItem("token",res.data.token_v);
   localStorage.setItem("id",res.data.id)
@@ -40,7 +40,7 @@ const login= async(event)=>{
     username:document.getElementById('u').value,
     pp:document.getElementById('pp').value
   }
-  await axios.post("http://www.localhost:5000/checkdata",cred)
+  await axios.post("/checkdata",cred)
   .then((res)=>{if (res.data.status==="true")
     {
       console.log(res.data)

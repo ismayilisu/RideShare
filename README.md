@@ -13,40 +13,28 @@ A full-stack ride-sharing platform built for students. The app enables users to 
 
 **Backend**
 - Node.js + Express
-- MySQL for database
+- PostgreSQL (Neon) for database
 - Socket.IO for WebSocket communication
 - Google Maps Directions API (for route similarity and pooling logic)
 
 ---
 
-## ✨ Features
+## Local setup with Neon
 
-- 🗺️ **Interactive Google Maps** – Plot routes between source and destination
-- 🔁 **Automatic Pooling** – Match passengers based on route similarity (Haversine, Fréchet Distance, etc.)
-- 📅 **Booking System** – Book, view, and cancel rides with live updates
-- 💬 **Real-Time Chat** – Secure one-on-one chat between ride provider and passengers using WebSockets
-- 🔐 **Authentication** – Secure JWT-based login and session handling
-- 📊 **Admin Dashboard** *(optional)* – For viewing all rides, users, and analytics
+Use Node 24. Run npm ci in backend_app and frontend_app. Copy each .env.example to .env if missing. Keep .env files private.
 
----
+1. In backend_app/.env set DATABASE_URL to the Neon pooled PostgreSQL URL. Keep the TLS parameters from Neon. For schema setup, optionally set DIRECT_URL to the non-pooled URL for the same branch and database.
+2. From backend_app run npm run db:setup, then npm start. The setup creates users, rides, bookings and chat, with a trigger for seat counts. It does not import data from an existing database. GET http://localhost:5000/health checks connectivity and the rides table.
+3. From frontend_app run npm run dev and visit http://localhost:5173. Restart servers after editing environment settings. Set FIREBASE_PROJECT_ID and FIREBASE_WEB_API_KEY in backend_app/.env and enable Email/Password in Firebase Authentication. Use a separate browser profile to test a second rider.
+4. Run npm test in backend_app for isolated PGlite tests. No Neon credentials are needed for tests.
 
-## 🔧 How to Run Locally
+### Optional Google configuration
 
-### 🖥️ Backend (Express)
+Set MAPS_API_KEY in backend_app/.env for Google Static Maps. The backend also uses it for Places and Directions unless GOOGLE_PLACES_API_KEY or GOOGLE_DIRECTIONS_API_KEY is set. Select two Google suggestions to see the route preview. No frontend Google key is needed.
 
-```bash
-cd server
-npm install
-npm start
+### Deployment
 
-```
-
-#Folder Structure
-root/
-├── client/           # React Frontend
-├── server/           # Express Backend
-├── database/         # SQL dump or DB setup scripts
-└── README.md
+Use render.yaml to run the frontend and backend as one Node web service. Configure the server environment in Render. Leave VITE_API_URL unset in production so requests use the same origin. The server exposes Firebase web configuration to the Firebase client and verifies Firebase ID tokens before handling ride and map requests.
 
 # How Pooling Works
  When a new ride is booked, backend compares its route with existing rides.

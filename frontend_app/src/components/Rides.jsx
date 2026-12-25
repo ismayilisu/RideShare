@@ -5,7 +5,7 @@ import { useNavigate} from "react-router-dom"
 import { motion } from "framer-motion"
 import * as turf from '@turf/turf'
 import Loading from "./Loading"
-import axios from "axios"
+import axios from '../legacyApi'
 import home from './images/home.png'
 import compass from './images/compass.png'
 import aboutus from './images/about-us.png'
@@ -73,7 +73,7 @@ useEffect(()=>{
 
 const functio = async () => {
     try {
-      const res = await axios.get(`http://www.localhost:5000/getrides?source=${encodeURIComponent(JSON.stringify(source))}&destination=${encodeURIComponent(JSON.stringify(destination))}&req=${encodeURIComponent(JSON.stringify(req))}`);
+      const res = await axios.get(`/getrides?source=${encodeURIComponent(JSON.stringify(source))}&destination=${encodeURIComponent(JSON.stringify(destination))}&req=${encodeURIComponent(JSON.stringify(req))}`);
       const data = res.data;
       console.log(data)
       const temp=[

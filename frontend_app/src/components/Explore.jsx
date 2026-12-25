@@ -1,5 +1,4 @@
-import { GoogleMap, LoadScript,Polyline,Marker} from '@react-google-maps/api'
-import axios from 'axios'
+import axios from '../legacyApi'
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -10,15 +9,8 @@ import profile from './images/profile.png'
 import { motion } from 'framer-motion'
 
 
-import { Types } from 'mysql'
 const Explore=()=>{
- const [key,setkey]=useState(null)
- useEffect(()=>{
-  const functionc =async()=>{
-    await axios.get(`http://www.localhost:5000/getkey`).then(res=>{setkey(res.data.key)})
-  }
-  functionc()
- },[])
+ const [map,setMap]=useState(null)
   const [route,findroute]=useState(false)
     const [source,setsource]=useState([])
     const [dest,setdest]=useState([])
@@ -32,7 +24,7 @@ const Explore=()=>{
     const sourcechange=async (event)=>{
         event.preventDefault()
         // document.getElementById('u1').style.display='block';
-        await axios.get(`http://www.localhost:5000/auto?place=${event.target.value}`).then((res)=>{
+        await axios.get(`/auto?place=${event.target.value}`).then((res)=>{
          
            console.log(res.data.predictions)
              setsource(res.data.predictions)
@@ -45,7 +37,7 @@ const Explore=()=>{
     const destchange=async (event)=>{
         event.preventDefault()
         
-        await axios.get(`http://www.localhost:5000/auto?place=${event.target.value}`).then((res)=>{
+        await axios.get(`/auto?place=${event.target.value}`).then((res)=>{
             setdest(res.data.predictions)
            
             
@@ -117,13 +109,14 @@ const Explore=()=>{
       console.log("handlebothplaces")
     
      
-      await axios.get(`http://www.localhost:5000/getdir?fs=${id1.place_id}&fd=${id2.place_id}`).then(async(res)=>{
+      await axios.get(`/getdir?preview=1&fs=${id1.place_id}&fd=${id2.place_id}`).then(async(res)=>{
        
       if(res.data.status==="success")
       {
         console.log(res.data)
         console.log('success')
           const result=res.data.routes
+        setMap(res.data.image)
         setroutes(result)
         findroute(true)
         setfr(result[0])
@@ -265,7 +258,7 @@ const Explore=()=>{
             
             <li key={index} id={index} className='p-3 rounded-sm cursor-pointer hover:bg-gray-50'  onClick={ async ()=>{
                 
-                await axios.get(`http://www.localhost:5000/getcor?id=${item.place_id}`).then(
+                await axios.get(`/getcor?id=${item.place_id}`).then(
               async (res)=>{
               setsdetails(res.data.result)
               document.getElementById('u1').style.display='none'
@@ -287,7 +280,7 @@ const Explore=()=>{
           {dest.map((item,index) => (
             <li key={index} id={index} className='p-3 rounded-sm cursor-pointer hover:bg-gray-50'  onClick={ async ()=>{
                 
-              await axios.get(`http://www.localhost:5000/getcor?id=${item.place_id}`).then(
+              await axios.get(`/getcor?id=${item.place_id}`).then(
                async(res)=>{
                 console.log(res.data.result)
           await  setddetails(res.data.result)
@@ -350,29 +343,7 @@ const Explore=()=>{
        <div className='h-full w-full  flex flex-col justify-evenly gap-5'>
      <div className='h-full w-full rounded-sm'>
      
-      {key? (  <LoadScript googleMapsApiKey={key}>
-      <GoogleMap 
-        mapContainerStyle={containerStyle}
-        center={center}
-        zoom={10}
-        // onBoundsChanged={}
-      >
-        <Marker position={routes.start} />
-        <Marker position={routes.end} />
-        
-
-        <Polyline
-          path={lines}
-          options={{
-            strokeColor: '#000000',
-            strokeOpacity: 2,
-            strokeWeight: 4,
-          }}
-        />
-      </GoogleMap>
-    </LoadScript>):(<div>Unable to Fetch Maps..</div>)}
-
-        
+      {map?<img src={map} alt="Driving route" className="w-full object-contain"/>:<div>Select both places for a route preview.</div>}
      </div>
    {loaded && (  <div className='h-50 w-full  shadow-2xl bg-white rounded-sm p-5 flex flex-col justify-around items-center [&>*]:font-bold' >
    {mul && (<h3 className='animate-pulse text-red-500'>*Multiple routes Available</h3>)}

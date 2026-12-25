@@ -1,3 +1,4 @@
+import {baseURL} from '../api'
 import React, { useEffect, useState,useRef, use } from 'react'
 import { motion } from 'framer-motion';
 import { redirect, useNavigate } from 'react-router-dom';
@@ -6,7 +7,7 @@ import compass from './images/compass.png'
 import aboutus from './images/about-us.png'
 import profile from './images/profile.png'
 import Loading from './Loading';
-import axios from 'axios';
+import axios from '../legacyApi';
 import dayjs from 'dayjs';
 import  {io} from 'socket.io-client'
 import ChatComponent from './ChatComponent'
@@ -18,7 +19,7 @@ const [rideid,setrideid]=useState('')
     const socket = useRef(null);
     useEffect(() => {
         
-        socket.current = io('http://localhost:5000');
+        socket.current = io(baseURL,{auth:{token:localStorage.getItem('token')}});
         console.log('connvected socket')
         
       
@@ -61,7 +62,7 @@ const [rideid,setrideid]=useState('')
     }, [rowid]);  // Trigger effect when `rowid` or `socket.current` changes
     
     const deletelisting=async()=>{
-        await axios.post(('http://localhost:5000/dellist'),{id:rideid})
+        await axios.post(('/dellist'),{id:rideid})
         .then(res => {
             if (res.data.status=='success'){
                 window.location.reload()
@@ -92,14 +93,14 @@ const [rideid,setrideid]=useState('')
    useEffect(()=>{
     const call=async ()=>{
 
-    await axios.get(`http://www.localhost:5000/getinfo?d=${localStorage.getItem('token')}`).then(async(res)=>{
+    await axios.get(`/getinfo`).then(async(res)=>{
      
         setload(false)
         
         const data=res.data.data
         setdata(data)
       
-       const result= await axios.get(`http://www.localhost:5000/userrides?d=${localStorage.getItem('id')}`)
+       const result= await axios.get(`/userrides?d=${localStorage.getItem('id')}`)
       
        setload(false)
        console.log(result.data.result)
@@ -142,7 +143,7 @@ console.log("Page rendered")
         const token=localStorage.getItem('token')
        
        
-       await axios.delete('http://www.localhost:5000/delete',{
+       await axios.delete('/delete',{
         headers:{
             'authorization':token
         }
@@ -243,7 +244,7 @@ return(
            {!popup ? (
              <div className='w-full h-full flex p-5 gap-5 '>
 
-<div className='w-fit  flex flex-col   gap-3 [&>*]:rounded-sm mt-3  [&>*]:cursor-pointer [$>*]:hover:shadow-2xl  [$>*]:hover:shadow-gray-400 font-mono font-bold'>
+<div className='w-fit  flex flex-col   gap-3 [&>*]:rounded-sm mt-3  [&>*]:cursor-pointer [&>*]:hover:shadow-2xl  [&>*]:hover:shadow-gray-400 font-mono font-bold'>
 <motion.button 
 
 className=' w-full text-center bg-gray-300 p-5 ' onClick={()=>{
@@ -351,7 +352,7 @@ onClick={async() => {
     setrowid(value.id)
     setrideid(value.assigned)
     console.log(value)//finding messagees related to one specific ride ie value.id
-    await axios.get(`http://localhost:5000/getmess?row=${value.id}`).then(res=>{
+    await axios.get(`/getmess?row=${value.id}`).then(res=>{
        console.log(res.data)
         setprevmess(res.data)
         setgetmess(true)
@@ -435,7 +436,7 @@ onClick={()=>{
 
     console.log(value)//finding messagees related to one specific ride ie value.id
      
-    await axios.get(`http://localhost:5000/getlistmess?row=${id}`).then(res=>{
+    await axios.get(`/getlistmess?row=${id}`).then(res=>{
        console.log(res.data)
         setprevmess(res.data)
         setgetmess(true)
@@ -453,7 +454,7 @@ onClick={()=>{
 
     console.log(value)//finding messagees related to one specific ride ie value.id
      
-    await axios.get(`http://localhost:5000/getlistmess?row=${id}`).then(res=>{
+    await axios.get(`/getlistmess?row=${id}`).then(res=>{
        console.log(res.data)
         setprevmess(res.data)
         setgetmess(true)
@@ -662,7 +663,7 @@ Others won’t be able to see or book it anymore.
     ease: "easeInOut"
   }}
   onClick={async()=>{
-    await axios.post(`http://www.localhost:5000/delentry`,{detail:del,id:id}).then((res)=>{console.log(res)}).then(res=>{console.log(res)
+    await axios.post(`/delentry`,{detail:del,id:id}).then((res)=>{console.log(res)}).then(res=>{console.log(res)
     window.location.reload()})
     
   }}

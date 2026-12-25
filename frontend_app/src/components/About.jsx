@@ -29,13 +29,13 @@ const  About=()=>{
         
         <p className='font-bold text-center p-10 text-3xl text-white text-center'>As the creator of Kerala’s first campus carpooling platform, built to make travel easier and more affordable for students. The idea is simple — connect students heading in the same direction, even if the drop point is somewhere along the way.
 
-I built the platform using React, Node.js, MySQL, and Google Maps, with a focus on safety, convenience, and smart route matching. It’s a step toward eco-friendly and connected campus travel.</p>
+I built the platform using React, Node.js, PostgreSQL, and Google Maps, with a focus on safety, convenience, and smart route matching. It’s a step toward eco-friendly and connected campus travel.</p>
     </div>
     <div className='h-150 w-auto rounded-3xl flex shadow-2xl rounded-3xl items-center align-baseline justify-around p-10' >
    
         <p className='font-bold text-center p-10 text-3xl text-white text-center'>As the creator of Kerala’s first campus carpooling platform, built to make travel easier and more affordable for students. The idea is simple — connect students heading in the same direction, even if the drop point is somewhere along the way.
 
-I built the platform using React, Node.js, MySQL, and Google Maps, with a focus on safety, convenience, and smart route matching. It’s a step toward eco-friendly and connected campus travel.</p>
+I built the platform using React, Node.js, PostgreSQL, and Google Maps, with a focus on safety, convenience, and smart route matching. It’s a step toward eco-friendly and connected campus travel.</p>
 <img src={ashwin} alt='img' className='h-100 w-auto rounded-3xl'/>
         
     </div>

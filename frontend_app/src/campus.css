@@ -1,0 +1,99 @@
+﻿.campus {
+  --gold:#ffcc34;
+  background:#f6f6f3;color:#191919;min-height:100vh;
+  font:16px/1.5 Arial,sans-serif;
+  & .wrap{width:min(1120px,89%);margin:auto}
+  & header{background:#101112;color:white}
+  & .bar, & nav, & .brand, & .action, & small, & .inside>a{display:flex;align-items:center;gap:10px}
+  & .bar{min-height:78px;justify-content:space-between}
+  & .brand{font-size:25px;letter-spacing:-1px;font-weight:800}
+  & .brand svg{color:var(--gold);font-size:34px}
+  & nav{gap:34px;font-size:15px;color:#dedede}
+  & nav a:hover,& .active,& em,& .hero small{color:var(--gold);font-style:normal}
+  & .action{background:var(--gold);color:#151515;padding:13px 22px;font-weight:700;border-radius:12px;justify-content:center;width:fit-content;white-space:nowrap}
+  & button{cursor:pointer}
+  & .action:hover{background:#ffdb68}
+  & .action svg{font-size:19px}
+  & .bar .action{padding:10px 20px;border-radius:30px}
+  & .hero{background:linear-gradient(90deg,#080b0f 21%,#080b0f99 46%,#080b0f11 85%),url('./assets/img2.jpg') 20vw 54%/cover no-repeat #080b0f;color:white;padding:74px 0 128px}
+  & small,& .choices span{text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:2px}
+  & h1,& h2,& h3{font-weight:750;line-height:1.06;letter-spacing:-.045em}
+  & h1{font-size:clamp(44px,6.3vw,88px);margin:20px 0}
+  & .hero p{font-size:18px;color:#eee}
+  & .landing{margin-top:-61px;padding-bottom:60px}
+  & .panel{border-radius:20px;background:white;box-shadow:0 7px 28px #1414140d;border:1px solid #0000000d;padding:30px}
+  & .planner{display:grid;grid-template-columns:1fr 1fr .85fr auto;gap:24px;align-items:center}
+  & label{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-weight:bold;font-size:14px;min-width:0}
+  & label svg{font-size:18px}
+  & input{grid-column:2;width:100%;min-width:0;font-size:16px;font-weight:400;padding:4px 0}
+  & input::placeholder{color:#737578}
+  & label+label{border-left:1px solid #ddd;padding-left:22px}
+  & .planner .action{padding:17px 26px}
+  & [role=alert]{grid-column:1/-1;color:#ae3112}
+  & h2{font-size:clamp(26px,3vw,36px);margin:48px 0 24px}
+  & .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  & .choices a{background:linear-gradient(90deg,#080808e6,transparent),url('./assets/passenger.jpg') center 38%/cover;border-radius:20px;color:white;padding:32px;min-height:200px;font-size:30px;letter-spacing:-1px;font-weight:700;display:flex;flex-direction:column;justify-content:end;position:relative}
+  & .choices a+a{background-image:linear-gradient(90deg,#080808e6,transparent),url('./assets/driver.jpg')}
+  & .choices span{color:var(--gold)}
+  & .choices svg{position:absolute;right:24px;top:24px;border-radius:50%;background:white;color:black;padding:9px;font-size:40px}
+  & .choices a:hover svg{background:var(--gold)}
+  & .inside{padding:52px 0}
+  & .inside h1{font-size:clamp(38px,5vw,62px);margin:32px 0}
+  & .inside>a{width:fit-content;font-weight:bold}
+  & .inside a:not(.action):hover,& .trip button:not(.action),& .edit{text-decoration:underline}
+  & .inside p{color:#636363;margin:12px 0 20px}
+  & .offer{grid-template-columns:repeat(2,1fr)}
+  & .offer label,& .offer input{display:block}
+  & .offer label{padding:0;border:0}
+  & .offer svg:not(button svg){display:none}
+  & .offer input{margin-top:8px;border:1px solid #ddd;border-radius:10px;padding:12px}
+  & .trip{display:flex;align-items:center;gap:24px;margin:16px 0;overflow-wrap:anywhere}
+  & .trip>:first-child{flex:1;min-width:0}
+  & .trip p{margin:0}
+  & h3{font-size:24px;margin:10px 0}
+  & .story{max-width:740px;font-size:18px}
+  & .story h2{margin-top:0}
+  @media(max-width:950px){
+    & .planner{grid-template-columns:repeat(2,minmax(0,1fr))}
+    & label+label{border:0;padding:0}
+    & .planner .action{width:100%}
+    & nav{gap:16px}
+  }
+  @media(max-width:740px){
+    & .bar{flex-wrap:wrap;padding:16px 0}
+    & .brand{font-size:22px}
+    & nav{order:3;width:100%;justify-content:space-between;font-size:14px;gap:6px;margin-top:8px}
+    & .hero{padding:46px 0 88px;background-position:center,45% center;background-size:cover,cover}
+    & .hero p{font-size:16px;max-width:290px}
+    & .landing{margin-top:-42px}
+    & .panel{padding:20px}
+    & .planner,& .choices{grid-template-columns:minmax(0,1fr);gap:16px}
+    & .planner:not(.offer) label{border-bottom:1px solid #eee;padding-bottom:8px}
+    & .trip{align-items:start;flex-direction:column;gap:16px}
+    & .inside{padding-top:28px}
+    & .choices a{padding:22px;min-height:170px}
+  }
+}
+.campus .place {position:relative}
+.campus .suggestions {
+  position:absolute;top:100%;left:0;z-index:5;background:white;
+  width:min(350px,75vw);padding:10px;border-radius:12px;
+  box-shadow:0 12px 32px #0002;font-size:12px;color:#555;text-align:right
+}
+.campus .suggestions li {text-align:left;cursor:pointer;color:#191919;padding:10px;font-size:14px}
+.campus .suggestions li:hover,.campus .suggestions li[aria-selected=true]{background:#fff1bd}
+.campus .routeBox {grid-column:1/-1;min-width:0}
+.campus .routeBox div {display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.campus .routeBox a {text-decoration:underline}
+.campus .routeBox img {width:min(100%,840px);margin:14px auto 0}
+@media(max-width:950px) and (min-width:741px){.campus .place:nth-child(2) .suggestions{left:auto;right:0}}
+.campus .account {min-height:calc(100vh - 78px);background:linear-gradient(#08080899,#080808cb),url('./assets/img2.jpg') center/cover;display:grid;place-items:center;padding:30px 16px}
+.campus .account form {width:min(420px,100%);display:grid;gap:18px}
+.campus .account h2{margin:0}
+.campus .account label{display:block;border:none;padding:0}
+.campus .account input{border:1px solid #ccc;border-radius:10px;padding:12px;margin-top:6px}
+.campus .account button{width:100%}
+.campus .account button:disabled{opacity:.6}
+.campus .account a{text-decoration:underline;font-weight:bold}
+.campus .welcome{display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(max-width:550px){.campus .bar .action{padding:8px 10px;font-size:14px}.campus .bar button{font-size:13px}.campus .brand{font-size:18px;gap:4px}}

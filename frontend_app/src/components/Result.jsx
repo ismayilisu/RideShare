@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import axios from 'axios'
+import axios from '../legacyApi'
 
 const  Result=()=>{
     const [d,setData]=useState(null)
     useEffect(()=>{
-        axios.get('http://localhost:5000/result')
+        axios.get('/result')
         .then((res)=>{setData(res.data)
             
         })

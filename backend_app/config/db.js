@@ -1,13 +1,8 @@
-const mysql=require('mysql2')
-require("dotenv").config()
-
-const pool = mysql.createPool({
-    host:process.env.DB_HOST,
-    user:process.env.DB_USER,
-    password:process.env.DB_PASS,
-    database:process.env.DB_NAME,
-    connectionLimit:10,
-    multipleStatements:true
-}).promise()
-
-module.exports=pool
+﻿const { Pool, types } = require('pg')
+require('dotenv').config({path: require('path').join(__dirname, '../.env')})
+types.setTypeParser(1082, value => value) // Preserve calendar dates without timezone shifts.
+const db = process.env.DATABASE_URL ? new Pool({
+  connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 6000
+}) : null
+db?.on('error', err => console.error('PostgreSQL pool error', err.code))
+module.exports = db
