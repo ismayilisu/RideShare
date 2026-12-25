@@ -21,24 +21,31 @@ module.exports = function maps(app) {
   }),async ({routes},query)=>{
     const leg=routes[0]?.legs[0]
     if(!leg) return {routes,status:'failed'}
-    let image
-    if(query.preview==='1' && process.env.MAPS_API_KEY){
-      const point=p=>p.lat+','+p.lng
-      const params=new URLSearchParams({
-        size:'640x320',scale:'2',key:process.env.MAPS_API_KEY,
-        path:'color:0x165BD5FF|weight:5|enc:'+routes[0].overview_polyline.points
-      })
-      params.append('markers','color:green|label:A|'+point(leg.start_location))
-      params.append('markers','color:red|label:B|'+point(leg.end_location))
-      try {
-        const map=await axios.get('https://maps.googleapis.com/maps/api/staticmap',{
-          params,responseType:'arraybuffer',timeout:8000
-        })
-        if(map.headers['content-type']?.startsWith('image/png'))
-          image='data:image/png;base64,'+map.data.toString('base64')
-      } catch { /* Keep directions available if Static Maps is unavailable. */ }
-    }
-    return {image,routes,points:leg.steps,time:leg.duration.text,distance:leg.distance.text,
+    return {routes,points:leg.steps,time:leg.duration.text,distance:leg.distance.text,
       start:leg.start_location,end:leg.end_location,status:'success'}
+  })
+  app.post('/route-map',async(req,res)=>{
+    const {path,start,end,center,zoom}=req.body
+    const valid=p=>p && Number.isFinite(p.lat) && Number.isFinite(p.lng) && Math.abs(p.lat)<=90 && Math.abs(p.lng)<=180
+    if(!valid(start)||!valid(end)||typeof path!=='string'||path.length>14000)
+      return res.status(400).json({error:'Invalid map route.'})
+    const point=p=>p.lat+','+p.lng
+    const params=new URLSearchParams({
+      size:'640x320',scale:'2',key:process.env.MAPS_API_KEY,
+      path:'color:0x165BD5FF|weight:5|enc:'+path
+    })
+    params.append('markers','color:green|label:A|'+point(start))
+    params.append('markers','color:red|label:B|'+point(end))
+    if(valid(center) && Number.isInteger(zoom) && zoom>=2 && zoom<=20){
+      params.set('center',point(center))
+      params.set('zoom',zoom)
+    }
+    try{
+      const map=await axios.get('https://maps.googleapis.com/maps/api/staticmap',{
+        params,responseType:'arraybuffer',timeout:10000
+      })
+      if(!map.headers['content-type']?.startsWith('image/png')) throw Error()
+      res.json({image:'data:image/png;base64,'+map.data.toString('base64')})
+    }catch{res.status(502).json({error:'Map unavailable. Open the route in Google Maps.'})}
   })
 }

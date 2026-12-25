@@ -97,3 +97,56 @@
 .campus .account a{text-decoration:underline;font-weight:bold}
 .campus .welcome{display:flex;align-items:center;justify-content:space-between;gap:12px}
 @media(max-width:550px){.campus .bar .action{padding:8px 10px;font-size:14px}.campus .bar button{font-size:13px}.campus .brand{font-size:18px;gap:4px}}
+.campus {
+  & .flexline,& .choicesRow,& .rideSummary {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  & .choicesRow {margin:18px 0;gap:8px}
+  & .choicesRow>* {padding:12px 18px;border-radius:12px;background:white;border:1px solid #ddd;text-align:left}
+  & .choicesRow [aria-current=page],& .choicesRow [aria-pressed=true] {background:#161616;color:white;border-color:#161616}
+  & .choicesRow span,.fare span {display:block;font-size:14px}
+  & .rideCard {margin:20px 0;overflow-wrap:anywhere}
+  & .rideSummary {justify-content:space-between}
+  & .rideSummary>div:first-child {flex:1;min-width:200px}
+  & .rideSummary h3 {font-size:clamp(19px,2vw,25px);line-height:1.24}
+  & .fare b {font-size:24px}
+  & .flexline button:not(.action),& .flexline a:not(.action) {font-size:14px;font-weight:600;padding:9px 12px;background:#f1f1ee;border-radius:9px}
+  & .flexline button:hover:not(.action),& .filters button[aria-pressed=true] {background:#ffdc6c}
+  & .danger {color:#af2727}
+  & .chatButton {display:flex;align-items:center;gap:8px}
+  & .manifest,& .conversation {padding:18px;border-radius:14px;background:#f7f7f5;margin:12px 0}
+  & .manifest .flexline,& .conversation>.flexline {justify-content:space-between;margin-top:10px}
+  & .chatLog {overflow:auto;max-height:330px;display:flex;flex-direction:column;gap:12px;margin:16px 0}
+  & .chatLog>div {max-width:85%;padding:12px 16px;font-size:12px;border-radius:14px}
+  & .chatLog>div div {font-size:16px;white-space:pre-wrap}
+  & .received {background:white;align-self:start}
+  & .sent {background:#ffe495;align-self:end}
+  & .conversation input,& .profile input,& .rideCard select {border-radius:9px;padding:10px;border:1px solid #ccc;background:white}
+  & .conversation input {flex:1;min-width:110px}
+  & .profile {max-width:650px;overflow-wrap:anywhere}
+  & .profile,& .profile form {display:grid;gap:18px}
+  & .profile label {display:block;padding:0;border:none}
+  & .profile input {margin-top:6px}
+  & .mapPanel {max-width:840px;margin:18px auto}
+  & .mapPanel img {width:100%;cursor:grab;touch-action:none;border-radius:10px;margin-bottom:12px}
+  & .mapPanel img:active {cursor:grabbing}
+  & .mapPanel a {text-decoration:underline}
+  & button:disabled {opacity:.58;cursor:wait}
+  @media(max-width:540px){
+    & nav {font-size:12px}
+    & .bar {gap:7px}
+    & .brand svg {font-size:24px}
+    & .choicesRow>* {padding:9px;font-size:13px}
+    & .flexline {gap:7px}
+    & .manifest,& .conversation {padding:10px}
+    & .rideSummary {display:block;margin-bottom:16px}
+  }
+}
+
+@media(max-width:900px){
+  .campus .bar {flex-wrap:wrap;padding:14px 0}
+  .campus nav {order:3;width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap}
+}
+@media(max-width:480px){
+  .campus nav a {width:30%;text-align:center;padding:4px}
+  .campus .bar {gap:6px}
+  .campus .choicesRow {gap:5px}
+}

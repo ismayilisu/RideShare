@@ -58,4 +58,7 @@ $$;
 DROP TRIGGER IF EXISTS booking_seats ON bookings;
 CREATE TRIGGER booking_seats AFTER INSERT OR DELETE ON bookings
   FOR EACH ROW EXECUTE FUNCTION adjust_seats();
+ALTER TABLE chat ADD COLUMN IF NOT EXISTS booking_id integer REFERENCES bookings(row_id) ON DELETE CASCADE;
+ALTER TABLE chat ADD COLUMN IF NOT EXISTS sent_at timestamptz NOT NULL DEFAULT now();
+CREATE INDEX IF NOT EXISTS conversation_messages ON chat(booking_id,id);
 COMMIT;

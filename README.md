@@ -36,11 +36,13 @@ Set MAPS_API_KEY in backend_app/.env for Google Static Maps. The backend also us
 
 Use render.yaml to run the frontend and backend as one Node web service. Configure the server environment in Render. Leave VITE_API_URL unset in production so requests use the same origin. The server exposes Firebase web configuration to the Firebase client and verifies Firebase ID tokens before handling ride and map requests.
 
-# How Pooling Works
- When a new ride is booked, backend compares its route with existing rides.
- If the similarity score (based on location and time overlap) is high, a match is suggested.
- Users are pooled automatically and notified.
+## Finding a shared ride
 
+Choose two Google suggestions and select a route. Search returns matching names and compatible listings with seats on that date. For nearby matches the server checks that both stops are within 5 km of the driver's route, in travel order, and that intermediate points follow the same corridor. Check the suggested meeting points with the driver. Typed locations without directions use name matching.
+
+## Chat and ride management
+
+Open Chat after booking to message the driver. Drivers can select a passenger in Chat or My rides > Driver dashboard. Each booking has a separate conversation. Cancelling the booking or listing also removes its messages. The Profile page contains display name, email, password and account controls.
 
 # Future Improvements
 Push notifications

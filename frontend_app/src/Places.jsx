@@ -65,16 +65,3 @@ export function Place({name,initial,onPick}){
     </div>}
   </label>
 }
-
-export function RouteMap({route}){
-  if(!route) return null
-  if(route.message) return <p className="routeBox" role="status">{route.message}</p>
-  const params=new URLSearchParams({api:1,origin:route.start.lat+','+route.start.lng,
-    destination:route.end.lat+','+route.end.lng,travelmode:'driving'})
-  return <section className="routeBox">
-    <div><strong>{route.distance} · {route.time} by car</strong>
-      <a href={'https://www.google.com/maps/dir/?'+params} target="_blank" rel="noreferrer">Open in Google Maps ↗</a>
-    </div>
-    {route.image && <img src={route.image} alt="Driving route from pickup A to destination B"/>}
-  </section>
-}
